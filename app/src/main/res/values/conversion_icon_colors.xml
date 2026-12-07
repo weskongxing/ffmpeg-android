@@ -1,0 +1,11 @@
+<resources>
+    <color name="conversion_ic_launcher_background">#A8D8B7</color>
+    <color name="conversion_launcher0_background">#F7BDAB</color>
+    <color name="conversion_launcher1_background">#ACD1F7</color>
+    <color name="conversion_launcher2_background">#371817</color>
+    <color name="conversion_launcher3_background">#142D4A</color>
+    <color name="conversion_launcher4_background">#2C2149</color>
+    <color name="conversion_launcher5_background">#103A37</color>
+    <color name="conversion_launcher6_background">#40254B</color>
+    <color name="conversion_launcherw_background">#D8C6F6</color>
+</resources>

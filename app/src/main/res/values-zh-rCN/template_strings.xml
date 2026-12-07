@@ -1,0 +1,9 @@
+<resources>
+    <string name="template_tab_two">工具箱</string>
+    <string name="template_tab_three">任务</string>
+    <string name="template_version">版本 %1$s</string>
+    <string name="template_attribution">基于 Kotlin 和 Jetpack Compose 的安卓应用起点。改编自 Legado with MD3，源代码采用 GPL-3.0 许可。</string>
+    <string name="template_licenses">开源许可</string>
+    <string name="template_tab_swipe">标签页切换动画</string>
+    <string name="template_pane_reserved">预留给有列表与详情的页面。</string>
+</resources>
