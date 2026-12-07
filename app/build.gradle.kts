@@ -29,6 +29,10 @@ android {
         }
     }
 
+    packaging {
+        jniLibs.excludes += setOf("lib/armeabi-v7a/**", "lib/x86/**")
+    }
+
     buildFeatures {
         compose = true
         buildConfig = true
