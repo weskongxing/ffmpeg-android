@@ -51,7 +51,6 @@ android {
         create("optimized") {
             initWith(getByName("release"))
             matchingFallbacks += "release"
-            applicationIdSuffix = ".debug"
             signingConfig = signingConfigs.getByName("debug")
         }
     }

@@ -35,10 +35,10 @@ python scripts/prepare-ui-forks.py
 adb connect 127.0.0.1:7555
 adb -s 127.0.0.1:7555 shell getprop ro.product.cpu.abi
 adb -s 127.0.0.1:7555 install -r app/build/outputs/apk/optimized/app-x86_64-optimized.apk
-adb -s 127.0.0.1:7555 shell am start -n io.localmedia.ffmpeg.debug/io.legado.app.ui.main.MainActivity
+adb -s 127.0.0.1:7555 shell am start -n io.localmedia.ffmpeg/io.legado.app.ui.main.MainActivity
 ```
 
-如果 fork 的 Wrapper 不可用，`--gradle-coui` 和 `--gradle-mochi` 分别接受本机 Gradle 可执行文件的完整路径。开发机验证使用了 COUI 9.8.0 和 Mochi 9.1.0。其他系统使用 `./gradlew` 构建。优化测试包使用本机 Debug 签名，包名为 `io.localmedia.ffmpeg.debug`，支持 `x86_64` 和 `arm64-v8a`，最低 Android 8.0。COUI 要求 Android 14 或更新版本。
+如果 fork 的 Wrapper 不可用，`--gradle-coui` 和 `--gradle-mochi` 分别接受本机 Gradle 可执行文件的完整路径。开发机验证使用了 COUI 9.8.0 和 Mochi 9.1.0。其他系统使用 `./gradlew` 构建。优化发布包使用本机 Debug 签名，包名为 `io.localmedia.ffmpeg`。调试包的包名为 `io.localmedia.ffmpeg.debug`。优化发布包支持 `x86_64` 和 `arm64-v8a`，最低 Android 8.0。COUI 要求 Android 14 或更新版本。
 
 ## 文件、任务与通知
 
