@@ -36,7 +36,7 @@
     <string name="theme_mode">主題模式</string>
     <string name="select_folder">選擇文件夾</string>
     <string name="change_icon_summary">切換軟件顯示在桌面的圖標</string>
-    <string name="my">我的</string>
+    <string name="my">設定</string>
     <string name="select_image">選擇圖片</string>
     <string name="enable_selection">啟用所選</string>
     <string name="disable_selection">禁用所選</string>
@@ -185,8 +185,6 @@
     <string name="theme_manage_export_success">主題已匯出</string>
     <string name="theme_manage_import_package">匯入主題包</string>
     <string name="theme_manage_import_package_summary">匯入主題包及其中的圖片和字體</string>
-    <string name="theme_manage_import_config">匯入舊版主題設定</string>
-    <string name="theme_manage_import_config_summary">從舊版 JSON 檔案匯入主題設定</string>
     <string name="theme_manage_migrate_legacy">遷移舊版主題</string>
     <string name="theme_manage_migrate_legacy_summary">將已儲存的 JSON 主題轉換為新版主題格式</string>
     <string name="theme_manage_migrate_success">已遷移 %1$d 個舊版主題</string>

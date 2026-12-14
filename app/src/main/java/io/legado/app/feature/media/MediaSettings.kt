@@ -1,6 +1,7 @@
 package io.legado.app.feature.media
 
 import android.Manifest
+import androidx.compose.foundation.layout.PaddingValues
 import android.app.NotificationManager
 import android.content.Intent
 import android.os.Build
@@ -30,20 +31,31 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 @Composable
-internal fun MediaSettings(onBack: () -> Unit, onAppearance: () -> Unit, onPerformance: () -> Unit, onAdvanced: () -> Unit) {
+internal fun MediaSettings(
+    padding: PaddingValues,
+    onAppearance: () -> Unit,
+    onPerformance: () -> Unit,
+    onStorage: () -> Unit,
+    onAdvanced: () -> Unit,
+    onAbout: () -> Unit,
+    onExit: () -> Unit,
+) {
     val context = LocalContext.current
     val activity = LocalActivity.current
     val app = context.applicationContext as App
     val scope = rememberCoroutineScope()
     var reset by rememberSaveable { mutableStateOf(false) }
-    MediaPage(stringResource(R.string.setting), onBack) { padding ->
-        MediaColumn(padding) {
-            SplicedColumnGroup {
-                ClickableSettingItem(stringResource(R.string.theme_setting), onClick = onAppearance)
-                ClickableSettingItem(stringResource(R.string.media_performance), onClick = onPerformance)
-                ClickableSettingItem(stringResource(R.string.media_advanced), onClick = onAdvanced)
-                ClickableSettingItem(stringResource(R.string.media_reset)) { reset = true }
-            }
+    MediaColumn(padding) {
+        SplicedColumnGroup {
+            ClickableSettingItem(stringResource(R.string.theme_setting), onClick = onAppearance)
+            ClickableSettingItem(stringResource(R.string.media_performance), onClick = onPerformance)
+            ClickableSettingItem(stringResource(R.string.media_storage), onClick = onStorage)
+            ClickableSettingItem(stringResource(R.string.media_advanced), onClick = onAdvanced)
+            ClickableSettingItem(stringResource(R.string.about), onClick = onAbout)
+        }
+        SplicedColumnGroup {
+            ClickableSettingItem(stringResource(R.string.media_reset)) { reset = true }
+            ClickableSettingItem(stringResource(R.string.exit), onClick = onExit)
         }
     }
     AppAlertDialog(show = reset, onDismissRequest = { reset = false }, title = stringResource(R.string.media_reset),

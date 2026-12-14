@@ -49,7 +49,6 @@ import com.itos.coui.backdrop.rememberCouiBackdrop
 import com.kyant.backdrop.backdrops.layerBackdrop
 import com.kyant.backdrop.backdrops.rememberLayerBackdrop
 import io.legado.app.domain.model.settings.AppShellSettings
-import io.legado.app.feature.template.MyScreen
 import io.legado.app.feature.media.*
 import io.legado.app.ui.theme.ComposeEngine
 import io.legado.app.ui.theme.LegadoTheme
@@ -96,7 +95,7 @@ internal fun useTemplateRail(): Boolean {
 }
 
 @Composable
-internal fun MainScreen(onSettings: () -> Unit, onAbout: () -> Unit, onExit: () -> Unit,
+internal fun MainScreen(onAppearance: () -> Unit, onPerformance: () -> Unit, onAdvanced: () -> Unit, onAbout: () -> Unit, onExit: () -> Unit,
                         onStorage: () -> Unit, onTool: (MediaOperation) -> Unit, onTerminal: (String?) -> Unit) {
     val configuration = LocalAppUiConfiguration.current
     val shell = configuration.appShell
@@ -247,7 +246,9 @@ internal fun MainScreen(onSettings: () -> Unit, onAbout: () -> Unit, onExit: () 
                             MainDestination.Home -> MediaForm(MediaOperation.CONVERT, contentPadding)
                             MainDestination.Second -> MediaToolbox(contentPadding, onTool)
                             MainDestination.Third -> MediaTasks(contentPadding, onTerminal)
-                            MainDestination.My -> MyScreen(contentPadding, onSettings, onAbout, onExit, onStorage)
+                            MainDestination.My -> MediaSettings(
+                                contentPadding, onAppearance, onPerformance, onStorage, onAdvanced, onAbout, onExit,
+                            )
                         }
                     }
                 }

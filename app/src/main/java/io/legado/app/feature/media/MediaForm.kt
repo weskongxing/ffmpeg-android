@@ -211,7 +211,15 @@ internal fun MediaForm(operation: MediaOperation, padding: PaddingValues) {
                 Toast.makeText(context, R.string.media_queued_hint, Toast.LENGTH_SHORT).show()
             }
         }, modifier = Modifier.fillMaxWidth(), enabled = source != null && requestUri == null && allowed(format) && (!merge || alternate != null),
-            text = stringResource(R.string.media_start))
+            text = stringResource(
+                when (operation) {
+                    MediaOperation.COMPRESS -> R.string.media_start_compress
+                    MediaOperation.EXTRACT -> R.string.media_start_extract
+                    MediaOperation.TRIM -> R.string.media_start_trim
+                    MediaOperation.MERGE -> R.string.media_start_merge
+                    else -> R.string.media_start
+                }
+            ))
     }
     if (showFormats) FormatSheet(format, allowed,
         onDismiss = { showFormats = false }, onSelect = { selected -> formatName = selected.name; showFormats = false })

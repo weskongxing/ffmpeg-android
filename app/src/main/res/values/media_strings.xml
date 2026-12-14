@@ -11,6 +11,10 @@
     <string name="media_source_type">The selected file does not contain the required track or duration.</string>
     <string name="media_conversion_hint">Files are processed on this device.</string>
     <string name="media_start">Start conversion</string>
+    <string name="media_start_compress">Start compression</string>
+    <string name="media_start_extract">Start extraction</string>
+    <string name="media_start_trim">Start trimming</string>
+    <string name="media_start_merge">Start merging</string>
     <string name="media_queued_hint">Added to the task queue</string>
     <string name="media_codec">Video codec</string>
     <string name="media_quality">Quality (CRF)</string>

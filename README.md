@@ -1,28 +1,30 @@
-# 文件格式转换 1.1.2
+# 文件格式转换 1.1.3
 
 在 Android 设备上转换本地音频、视频和图片。目标格式以可搜索的底部弹窗显示。目录按视频、音频和图片分组，只显示当前构建和已选源文件可直接导出的格式。
 
 工具箱提供视频压缩、提取音频、视频片段转 GIF、音视频粗剪、音量平滑和视频与音频合并。合并会使用新音轨替换原音轨，输出保留视频时长。任务页提供「待完成」和「已完成」页签。可从更多菜单打开终端日志或清空历史，也可单独删除记录。删除记录会移除对应日志，保留导出文件。
 
-应用基于 [Legado with MD3](https://github.com/HapeLee/legado-with-MD3) 衍生的 Android 模板，使用 Kotlin、Jetpack Compose 和 Navigation 3。在「我的 → 设置 → 外观」切换 Material 3、Miuix、Mochi、COUI 或 OxygenX。界面支持简体中文、英文及跟随系统。
+应用基于 [Legado with MD3](https://github.com/HapeLee/legado-with-MD3) 衍生的 Android 模板，使用 Kotlin、Jetpack Compose 和 Navigation 3。在「设置 → 外观」切换 Material 3、Miuix、Mochi、COUI 或 OxygenX。界面支持简体中文、英文及跟随系统。
+
+1.1.3 将外观、性能、存储、高级和关于放在同一个设置页，移除了旧版主题配置的导入入口，修复了默认页面过渡闪白和液态玻璃导航拖到设置时的页面不同步问题。视频压缩、音频提取、可视化粗剪和音视频合并各自显示对应的操作按钮。
 
 ## 下载
 
-从 [GitHub Releases](https://github.com/weskongxing/ffmpeg-android/releases/tag/v1.1.2) 下载 APK，最低支持 Android 8.0。
+从 [GitHub Releases](https://github.com/weskongxing/ffmpeg-android/releases/tag/v1.1.3) 下载 APK，最低支持 Android 8.0。
 
 | 安装包 | 适用设备 |
 |---|---|
-| `ffmpeg-android-1.1.2-full.apk` | 同时包含 `arm64-v8a` 和 `x86_64`，不确定架构时可选此包 |
-| `ffmpeg-android-1.1.2-arm64-v8a.apk` | 大多数搭载 64 位 ARM 芯片的 Android 手机和平板 |
-| `ffmpeg-android-1.1.2-x86_64.apk` | 使用 x86_64 系统镜像的模拟器和设备 |
+| `ffmpeg-android-1.1.3-full.apk` | 同时包含 `arm64-v8a` 和 `x86_64`，不确定架构时可选此包 |
+| `ffmpeg-android-1.1.3-arm64-v8a.apk` | 大多数搭载 64 位 ARM 芯片的 Android 手机和平板 |
+| `ffmpeg-android-1.1.3-x86_64.apk` | 使用 x86_64 系统镜像的模拟器和设备 |
 
 ## 界面截图
 
-以下截图取自 Android 15 上运行的 1.1.2。
+以下截图取自 Android 15 上运行的 1.1.3。
 
-| 转换首页 | 目标格式 | 工具箱 | 任务列表 |
-|---|---|---|---|
-| <img src="docs/screenshots/home.png" width="210" alt="文件转换首页"> | <img src="docs/screenshots/formats.png" width="210" alt="可搜索的目标格式弹窗"> | <img src="docs/screenshots/toolbox.png" width="210" alt="音视频工具箱"> | <img src="docs/screenshots/tasks.png" width="210" alt="待完成和已完成任务列表"> |
+| 转换首页 | 目标格式 | 工具箱 | 任务列表 | 设置 |
+|---|---|---|---|---|
+| <img src="docs/screenshots/home.png" width="210" alt="文件转换首页"> | <img src="docs/screenshots/formats.png" width="210" alt="可搜索的目标格式弹窗"> | <img src="docs/screenshots/toolbox.png" width="210" alt="音视频工具箱"> | <img src="docs/screenshots/tasks.png" width="210" alt="待完成和已完成任务列表"> | <img src="docs/screenshots/settings.png" width="210" alt="一级设置页面"> |
 
 ## 构建和安装
 
@@ -43,9 +45,9 @@ adb -s 127.0.0.1:7555 shell am start -n io.localmedia.ffmpeg.debug/io.legado.app
 ## 文件、任务与通知
 
 - 打开媒体时使用系统文件选择器。若提供器只授予临时读取权限，应用会保存一份私有副本，供该任务及重试使用。
-- Android 10 及以上默认导出到 `Download/FFmpeg`。旧系统使用应用导出目录，可从任务页打开或分享。在「我的 → 存储」可更换目录或清理闲置转码临时文件。任务输入副本和已导出的文件保留。
+- Android 10 及以上默认导出到 `Download/FFmpeg`。旧系统使用应用导出目录，可从任务页打开或分享。在「设置 → 存储」可更换目录或清理闲置转码临时文件。任务输入副本和已导出的文件保留。
 - 任务按提交顺序逐项执行，可切换短任务优先。线程数和硬件偏好适用于新任务。自动硬件加速会为设置了目标码率的 H.264 或 H.265 任务尝试 MediaCodec，失败时使用软件编码并记录原因。
-- 后台处理通过 Android 前台服务运行。在「我的 → 设置 → 高级设置 → 通知」可选择普通进度通知或 Android 16 及以上系统的实时通知。实时通知能否提升展示由系统和设备设置决定，条件不满足时使用普通进度通知。进程终止后可从任务页重新执行中断任务。
+- 后台处理通过 Android 前台服务运行。在「设置 → 高级 → 通知」可选择普通进度通知或 Android 16 及以上系统的实时通知。实时通知能否提升展示由系统和设备设置决定，条件不满足时使用普通进度通知。进程终止后可从任务页重新执行中断任务。
 
 ## 源码和许可
 

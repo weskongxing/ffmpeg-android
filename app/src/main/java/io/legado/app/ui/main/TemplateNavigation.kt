@@ -2,6 +2,7 @@ package io.legado.app.ui.main
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.EnterTransition
+import androidx.compose.foundation.background
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.ExitTransition
@@ -40,7 +41,6 @@ import io.legado.app.ui.theme.LocalAppUiConfiguration
 import kotlinx.serialization.Serializable
 
 @Serializable private data object Tabs : NavKey
-@Serializable private data object Settings : NavKey
 @Serializable private data object Appearance : NavKey
 @Serializable private data object CustomColors : NavKey
 @Serializable private data object ThemePackages : NavKey
@@ -96,10 +96,10 @@ internal fun TemplateNavigation(onExit: () -> Unit) {
         ),
         entryProvider = entryProvider {
             entry<Tabs> {
-                MainScreen({ push(Settings) }, { push(About) }, onExit, { push(Storage) },
+                MainScreen({ push(Appearance) }, { push(Performance) }, { push(Advanced) },
+                     { push(About) }, onExit, { push(Storage) },
                     { push(Toolbox(it)) }, { push(Logs(it)) })
             }
-            entry<Settings> { MediaSettings(pop, { push(Appearance) }, { push(Performance) }, { push(Advanced) }) }
             entry<Performance> { PerformancePage(pop) }
             entry<Advanced> { AdvancedPage(pop) }
             entry<Storage> { StoragePage(pop) }
@@ -141,7 +141,8 @@ internal fun TemplateNavigation(onExit: () -> Unit) {
     NavDisplay(
         sceneState = scenes,
         navigationEventState = backEvents,
-        modifier = Modifier.onGloballyPositioned { displayLeft.floatValue = it.positionInRoot().x },
+        modifier = Modifier.background(io.legado.app.ui.theme.LegadoTheme.colorScheme.background)
+            .onGloballyPositioned { displayLeft.floatValue = it.positionInRoot().x },
         transitionSpec = {
             navigationPreset(shell.navigationAnimationStyle, true, layoutDirection,
                 enabled = shell.navigationAnimationEnabled) ?: (fadeIn() togetherWith fadeOut())

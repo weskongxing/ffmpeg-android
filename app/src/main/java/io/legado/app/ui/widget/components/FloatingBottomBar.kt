@@ -8,6 +8,7 @@ import android.os.Build
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.EaseOut
 import androidx.compose.animation.core.spring
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -42,7 +43,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -221,7 +221,9 @@ fun FloatingBottomBar(
         }
     }
 
-    var currentIndex by remember { mutableIntStateOf(selectedIndex()) }
+    val latestIndex = rememberUpdatedState(selectedIndex)
+    val latestSelect = rememberUpdatedState(onSelected)
+    val latestReselect = rememberUpdatedState(onReselected)
 
     class DampedDragAnimationHolder {
         var instance: DampedDragAnimation? = null
@@ -255,12 +257,11 @@ fun FloatingBottomBar(
             onDragStarted = {},
             onDragStopped = {
                 val targetIndex = targetValue.fastRoundToInt().fastCoerceIn(0, tabsCount - 1)
-                currentIndex = targetIndex
                 animateToValue(targetIndex.toFloat())
-                if (targetIndex != selectedIndex()) {
-                    onSelected(targetIndex)
+                if (targetIndex != latestIndex.value()) {
+                    latestSelect.value(targetIndex)
                 } else {
-                    onReselected(targetIndex)
+                    latestReselect.value(targetIndex)
                 }
                 animationScope.launch {
                     offsetAnimation.animateTo(0f, spring(1f, 300f, 0.5f))
@@ -280,9 +281,8 @@ fun FloatingBottomBar(
         ).also { holder.instance = it }
     }
 
-    LaunchedEffect(selectedIndex, dampedDragAnimation) {
-        snapshotFlow { selectedIndex() }.collectLatest { index ->
-            currentIndex = index
+    LaunchedEffect(dampedDragAnimation) {
+        snapshotFlow { latestIndex.value() }.collectLatest { index ->
             dampedDragAnimation.animateToValue(index.toFloat())
         }
     }

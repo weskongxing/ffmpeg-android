@@ -59,7 +59,7 @@
     <string name="theme_mode">深色模式</string>
     <string name="select_folder">选择文件夹</string>
     <string name="change_icon_summary">切换软件显示在桌面的图标</string>
-    <string name="my">我的</string>
+    <string name="my">设置</string>
     <string name="select_image">选择图片</string>
     <string name="enable_selection">启用所选</string>
     <string name="disable_selection">禁用所选</string>
@@ -99,8 +99,6 @@
     <string name="theme_manage_export_current_summary">将配置、图片和字体导出为主题包</string>
     <string name="theme_manage_import_package">导入主题包</string>
     <string name="theme_manage_import_package_summary">导入主题包及其中的图片和字体</string>
-    <string name="theme_manage_import_config">导入旧版主题配置</string>
-    <string name="theme_manage_import_config_summary">从旧版 JSON 文件导入主题配置</string>
     <string name="theme_manage_migrate_legacy">迁移旧版主题</string>
     <string name="theme_manage_migrate_legacy_summary">将已保存的 JSON 主题转换为新版主题格式</string>
     <string name="theme_manage_migrate_success">已迁移 %1$d 个旧版主题</string>

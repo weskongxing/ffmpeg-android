@@ -11,6 +11,10 @@
     <string name="media_source_type">该文件缺少所需的轨道或时长信息。</string>
     <string name="media_conversion_hint">媒体文件在本机处理。</string>
     <string name="media_start">开始转换</string>
+    <string name="media_start_compress">开始压缩</string>
+    <string name="media_start_extract">开始提取</string>
+    <string name="media_start_trim">开始粗剪</string>
+    <string name="media_start_merge">开始合并</string>
     <string name="media_queued_hint">已加入任务队列</string>
     <string name="media_codec">视频编码器</string>
     <string name="media_quality">画质（CRF）</string>
@@ -74,8 +78,8 @@
     <string name="media_copied">日志已复制</string>
     <string name="media_pick_task">任务日志</string>
     <string name="media_follow">跟随最新输出</string>
-    <string name="media_performance">性能设置</string>
-    <string name="media_advanced">高级设置</string>
+    <string name="media_performance">性能</string>
+    <string name="media_advanced">高级</string>
     <string name="media_storage">存储</string>
     <string name="media_reset">重置所有设置</string>
     <string name="media_reset_confirm">恢复默认外观、语言、保存目录和转码设置？已导出的文件和任务历史会保留。</string>

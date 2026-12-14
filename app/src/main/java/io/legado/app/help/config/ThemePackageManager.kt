@@ -153,26 +153,6 @@ class ThemePackageManager(
         }
     }
 
-    suspend fun importLegacyJson(uri: Uri): Result<Unit> = withContext(Dispatchers.IO) {
-        runSuspendCatching {
-            val json = context.contentResolver.openInputStream(uri)?.use {
-                it.bufferedReader().readText()
-            } ?: error("无法读取旧主题配置")
-            val preparedTheme = ThemeImportExport.prepareLegacyJson(json)
-                ?: error("旧主题配置格式无效或字段已被混淆")
-            try {
-                stateTransaction.run {
-                    applyThemeSettings(preparedTheme.data)
-                    saveTheme(uniqueSavedThemeName(importedThemeName(uri)))
-                    Unit
-                }
-            } catch (error: Exception) {
-                preparedTheme.appliedAssets.createdFiles.forEach(File::delete)
-                throw error
-            }
-        }
-    }
-
     suspend fun loadSavedThemes(): List<SavedTheme> = withContext(Dispatchers.IO) {
         savedThemesRoot.mkdirs()
         savedThemesRoot

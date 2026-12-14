@@ -29,18 +29,6 @@ import io.legado.app.ui.widget.components.topbar.GlassMediumFlexibleTopAppBar
 import io.legado.app.ui.widget.components.topbar.TopBarNavigationButton
 
 @Composable
-internal fun MyScreen(padding: PaddingValues, onSettings: () -> Unit, onAbout: () -> Unit, onExit: () -> Unit, onStorage: () -> Unit) {
-    PageContent(padding) {
-        SplicedColumnGroup {
-            ClickableSettingItem(title = stringResource(R.string.setting), onClick = onSettings)
-            ClickableSettingItem(title = stringResource(R.string.media_storage), onClick = onStorage)
-            ClickableSettingItem(title = stringResource(R.string.about), onClick = onAbout)
-            ClickableSettingItem(title = stringResource(R.string.exit), onClick = onExit)
-        }
-    }
-}
-
-@Composable
 internal fun AboutScreen(onBack: () -> Unit, onLicenses: () -> Unit) {
     val links = LocalUriHandler.current
     TemplatePage(stringResource(R.string.about), onBack) {
@@ -57,7 +45,6 @@ internal fun AboutScreen(onBack: () -> Unit, onLicenses: () -> Unit) {
             AppText(stringResource(R.string.template_version, BuildConfig.VERSION_NAME))
         }
         AppText(stringResource(R.string.media_about))
-        AppText(stringResource(R.string.template_attribution))
         SplicedColumnGroup {
             ClickableSettingItem(title = stringResource(R.string.media_upstream)) { links.openUri("https://ffmpeg.org/") }
             ClickableSettingItem(title = stringResource(R.string.media_engine_source)) { links.openUri("https://github.com/ffmpegkit-maintained/ffmpeg") }
